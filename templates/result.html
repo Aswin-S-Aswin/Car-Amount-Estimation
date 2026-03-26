@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Predicted Car Price</h1>
+
+        {% if error %}
+            <div class="alert alert-error">
+                <strong>❌ Error:</strong> {{ error }}
+            </div>
+            <p class="error-message">Please go back and try again with valid inputs.</p>
+        {% elif prediction %}
+            <div class="result-box">
+                <p class="result-label">Estimated Selling Price:</p>
+                <h2 class="result-price">₹ {{ "{:,.2f}".format(prediction) }}</h2>
+                <p class="result-info">Based on the Random Forest prediction model</p>
+            </div>
+        {% else %}
+            <div class="alert alert-warning">
+                <strong>⚠️ Warning:</strong> No prediction available. Please try again.
+            </div>
+        {% endif %}
+
+        <div class="button-group">
+            <a href="/" class="btn-link">← Predict Another Car</a>
+        </div>
+    </div>
+</body>
+</html>
